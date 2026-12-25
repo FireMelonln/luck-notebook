@@ -1,583 +1,130 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+  <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Блокнот удачи</title>
-
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #f5f5f3;
-      color: #242424;
-      font-family: Arial, sans-serif;
-    }
-
-    /* ЭКРАН ВХОДА */
-
-    #loginSection {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 390px;
-      background: #fff;
-      padding: 42px 34px;
-      border: 1px solid #eaeae7;
-      border-radius: 18px;
-      text-align: center;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.04);
-    }
-
-    .symbol {
-      font-size: 34px;
-      margin-bottom: 18px;
-    }
-
-    .login-card h1 {
-      font-size: 25px;
-      font-weight: 600;
-      margin: 0 0 10px;
-      letter-spacing: -0.7px;
-    }
-
-    .subtitle {
-      color: #858585;
-      font-size: 14px;
-      line-height: 1.5;
-      margin-bottom: 30px;
-    }
-
-    input {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid #dededb;
-      border-radius: 10px;
-      font-size: 15px;
-      outline: none;
-      text-align: center;
-    }
-
-    input:focus {
-      border-color: #777;
-    }
-
-    button {
-      width: 100%;
-      margin-top: 13px;
-      padding: 15px;
-      border: none;
-      border-radius: 10px;
-      background: #252525;
-      color: white;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #444;
-    }
-
-    button:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-
-    #message {
-      min-height: 20px;
-      margin-top: 17px;
-      font-size: 13px;
-      color: #b34b4b;
-    }
-
-    .footer {
-      margin-top: 28px;
-      color: #b0b0b0;
-      font-size: 11px;
-      letter-spacing: 0.5px;
-    }
-
-    /* СТРАНИЦА ДНЕВНИКА */
-
-    #diary {
-      display: none;
-      min-height: 100vh;
-      background: #fff;
-    }
-
-    .page {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 55px 28px 70px;
-    }
-
-    .diary-header {
-      margin-bottom: 38px;
-    }
-
-    .diary-header h1 {
-      font-size: 27px;
-      font-weight: 500;
-      letter-spacing: -0.8px;
-      margin: 0 0 9px;
-    }
-
-    .diary-subtitle {
-      color: #999;
-      font-size: 13px;
-    }
-
-    .section-title {
-      font-size: 13px;
-      color: #777;
-      margin-bottom: 15px;
-    }
-
-    /* ЛЕГЕНДА */
-
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px 17px;
-      padding: 13px 15px;
-      margin-bottom: 20px;
-      background: #f8f8f6;
-      border: 1px solid #eeeeeb;
-      border-radius: 9px;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      color: #777;
-      font-size: 12px;
-      white-space: nowrap;
-    }
-
-    .legend-moon {
-      font-size: 15px;
-    }
-
-    /* ТАБЛИЦА */
-
-    .table-wrap {
-      width: 100%;
-      border: 1px solid #e9e9e6;
-      border-radius: 11px;
-      overflow: hidden;
-    }
-
-    .diary-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
-
-    .diary-table th {
-      background: #f8f8f6;
-      color: #888;
-      font-size: 11px;
-      font-weight: 500;
-      text-align: left;
-      padding: 15px 12px;
-      border-bottom: 1px solid #e9e9e6;
-      letter-spacing: 0.2px;
-    }
-
-    .diary-table td {
-      padding: 15px 12px;
-      border-bottom: 1px solid #eeeeeb;
-      vertical-align: middle;
-      font-size: 13px;
-    }
-
-    .diary-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    .diary-table tbody tr:hover {
-      background: #fafaf8;
-    }
-
-    .date-cell {
-      width: 105px;
-      color: #777;
-      font-size: 12px !important;
-      white-space: nowrap;
-    }
-
-    .rating-cell {
-      width: 125px;
-      white-space: nowrap;
-    }
-
-    .rating-content {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .rating-symbol {
-      font-size: 20px;
-      line-height: 1;
-    }
-
-    .emojis-cell {
-      font-size: 19px !important;
-      letter-spacing: 1px;
-      overflow-wrap: anywhere;
-      line-height: 1.7;
-    }
-
-    .description-cell {
-      color: #666;
-      font-size: 12px !important;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-
-    .empty {
-      font-size: 14px;
-      color: #999;
-      padding: 25px 0;
-    }
-
-    .status {
-      font-size: 11px;
-      color: #aaa;
-      margin-top: 22px;
-    }
-
-    /* МОБИЛЬНАЯ ВЕРСИЯ */
-
-    @media (max-width: 600px) {
-      .page {
-        padding: 32px 12px 45px;
-      }
-
-      .diary-header {
-        margin: 0 7px 30px;
-      }
-
-      .diary-header h1 {
-        font-size: 24px;
-      }
-
-      .section-title {
-        margin-left: 7px;
-      }
-
-      .legend {
-        margin-left: 7px;
-        margin-right: 7px;
-        gap: 9px 12px;
-        padding: 12px;
-      }
-
-      .legend-item {
-        font-size: 11px;
-      }
-
-      .table-wrap {
-        border-radius: 9px;
-      }
-
-      .diary-table th {
-        padding: 12px 7px;
-        font-size: 10px;
-      }
-
-      .diary-table td {
-        padding: 13px 7px;
-      }
-
-      .date-cell {
-        width: 72px;
-        font-size: 11px !important;
-      }
-
-      .rating-cell {
-        width: 45px;
-      }
-
-      .rating-content {
-        gap: 4px;
-      }
-
-      .rating-symbol {
-        font-size: 17px;
-      }
-
-      .emojis-cell {
-        font-size: 16px !important;
-        letter-spacing: 0;
-        line-height: 1.8;
-      }
-
-      .description-cell {
-        font-size: 11px !important;
-        line-height: 1.5;
-      }
-
-      .status {
-        margin-left: 7px;
-      }
-    }
-
-    @media (max-width: 370px) {
-      .date-cell {
-        width: 57px;
-      }
-
-      .rating-cell {
-        width: 75px;
-      }
-
-      .diary-table th,
-      .diary-table td {
-        padding-left: 5px;
-        padding-right: 5px;
-      }
-
-      .rating-symbol {
-        font-size: 15px;
-      }
-
-      .emojis-cell {
-        font-size: 14px !important;
-      }
-    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #f5f5f3; color: #242424; font-family: Arial, sans-serif; }
+    #loginSection { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-card { width: 100%; max-width: 390px; background: #fff; padding: 42px 34px; border: 1px solid #eaeae7; border-radius: 18px; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,0.04); }
+    .symbol { font-size: 34px; margin-bottom: 18px; }
+    .login-card h1 { font-size: 25px; font-weight: 600; margin: 0 0 10px; letter-spacing: -0.7px; }
+    .subtitle { color: #858585; font-size: 14px; line-height: 1.5; margin-bottom: 30px; }
+    input { width: 100%; padding: 15px; border: 1px solid #dededb; border-radius: 10px; font-size: 15px; outline: none; text-align: center; }
+    button { width: 100%; margin-top: 13px; padding: 15px; border: none; border-radius: 10px; background: #252525; color: white; font-size: 15px; cursor: pointer; }
+    #message { min-height: 20px; margin-top: 17px; font-size: 13px; color: #b34b4b; }
+    .footer { margin-top: 28px; color: #b0b0b0; font-size: 11px; letter-spacing: 0.5px; }
+    #diary { display: none; min-height: 100vh; background: #fff; }
+    .page { max-width: 1050px; margin: 0 auto; padding: 55px 28px 70px; }
+    .diary-header { margin-bottom: 38px; }
+    .diary-header h1 { font-size: 27px; font-weight: 500; letter-spacing: -0.8px; margin: 0 0 9px; }
+    .diary-subtitle { color: #999; font-size: 13px; }
+    .section-title { font-size: 13px; color: #777; margin-bottom: 15px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 9px 17px; padding: 13px 15px; margin-bottom: 20px; background: #f8f8f6; border: 1px solid #eeeeeb; border-radius: 9px; }
+    .legend-item { display: flex; align-items: center; gap: 5px; color: #777; font-size: 12px; white-space: nowrap; }
+    .table-wrap { width: 100%; border: 1px solid #e9e9e6; border-radius: 11px; overflow: hidden; }
+    .diary-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .diary-table th { background: #f8f8f6; color: #888; font-size: 11px; font-weight: 500; text-align: left; padding: 15px 12px; border-bottom: 1px solid #e9e9e6; }
+    .diary-table td { padding: 15px 12px; border-bottom: 1px solid #eeeeeb; vertical-align: middle; font-size: 13px; }
+    .date-cell { width: 105px; color: #777; font-size: 12px; white-space: nowrap; }
+    .rating-cell { width: 125px; white-space: nowrap; }
+    .rating-symbol { font-size: 20px; line-height: 1; }
+    .emojis-cell { font-size: 19px; letter-spacing: 1px; overflow-wrap: anywhere; line-height: 1.7; }
+    .description-cell { color: #666; font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .empty { font-size: 14px; color: #999; padding: 25px 0; }
+    .status { font-size: 11px; color: #aaa; margin-top: 22px; }
   </style>
 </head>
-
 <body>
-
-  <!-- ВХОД -->
   <section id="loginSection">
     <main class="login-card">
       <div class="symbol">✳</div>
       <h1>Блокнот удачи</h1>
-      <div class="subtitle">
-        Личная история дней,<br>
-        сохранённая в пяти символах.
-      </div>
-
+      <div class="subtitle">Личная история дней,<br>сохранённая в пяти символах.</div>
       <form onsubmit="login(event)">
-        <input
-          id="password"
-          type="password"
-          placeholder="Введите пароль"
-          autocomplete="current-password"
-          required
-        >
-        <button id="loginButton" type="submit">
-          Открыть блокнот
-        </button>
+        <input id="password" type="password" placeholder="Введите пароль" required>
+        <button id="loginButton" type="submit">Открыть блокнот</button>
       </form>
-
       <div id="message"></div>
       <div class="footer">LUCK NOTEBOOK</div>
     </main>
   </section>
-
-  <!-- ДНЕВНИК -->
   <section id="diary">
     <main class="page">
       <header class="diary-header">
         <h1>Блокнот удачи</h1>
         <div class="diary-subtitle">История дней.</div>
       </header>
-
       <div class="section-title">История дней</div>
-
       <div class="legend">
-        <div class="legend-item"><span class="legend-moon">🌕</span> Превосходный (+3)</div>
-        <div class="legend-item"><span class="legend-moon">🌖</span> Хороший (+1)</div>
-        <div class="legend-item"><span class="legend-moon">🌗</span> Средний (0)</div>
-        <div class="legend-item"><span class="legend-moon">🌘</span> Плохой (−1)</div>
-        <div class="legend-item"><span class="legend-moon">🌑</span> Ужасный (−3)</div>
+        <div class="legend-item">🌕 Превосходный (+3)</div>
+        <div class="legend-item">🌖 Хороший (+1)</div>
+        <div class="legend-item">🌗 Средний (0)</div>
+        <div class="legend-item">🌘 Плохой (−1)</div>
+        <div class="legend-item">🌑 Ужасный (−3)</div>
       </div>
-
       <div class="table-wrap">
         <table class="diary-table">
-          <colgroup>
-            <col style="width: 13%">
-            <col style="width: 10%">
-            <col style="width: 32%">
-            <col style="width: 45%">
-          </colgroup>
-          <thead>
-            <tr>
-              <th>Дата</th>
-              <th>Удача</th>
-              <th>День</th>
-              <th>Описание</th>
-            </tr>
-          </thead>
-          <tbody id="entries">
-            <tr>
-              <td colspan="4" class="empty">Загрузка...</td>
-            </tr>
-          </tbody>
+          <thead><tr><th>Дата</th><th>Удача</th><th>День</th><th>Описание</th></tr></thead>
+          <tbody id="entries"><tr><td colspan="4" class="empty">Загрузка...</td></tr></tbody>
         </table>
       </div>
-
-      <div class="status" id="status">
-        Обновление каждые 30 секунд
-      </div>
+      <div class="status" id="status">Обновление каждые 30 секунд</div>
     </main>
   </section>
-
   <script>
-    // ВСТАВЬ СЮДА СВОЮ ССЫЛКУ ИЗ GOOGLE APPS SCRIPT (/exec)
-    const API_URL = "https://script.google.com/macros/s/AKfycbweZWHDYAknr2bqqXp6Mqt9BXPoC3CRCELB4SxsWrFPdwaI6oYFYcwI8M5cbZZn6nkWUQ/exec";
-
-    let viewerToken = null;
-    let refreshTimer = null;
-
-    async function callApi(payload) {
-      const response = await fetch(API_URL, {
-        method: "POST",
-        // Используем text/plain, чтобы браузер не делал лишний OPTIONS-запрос (обход CORS)
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
-        body: JSON.stringify(payload)
-      });
-      return await response.json();
+    const API_URL = "https://script.google.com/macros/s/AKfycbxpk0SHpZrmn4m2gdCy7jRJzhUIL4vwZZ4pyYk7f9rGmNqd0_nawUGeGgQIjCPHg1QwFA/exec";
+    let viewerToken = null, refreshTimer = null;
+    const isAppsScript_ = () => Boolean(window.google && google.script && google.script.run);
+    async function callExternalApi_(params) {
+      const url = new URL(API_URL);
+      Object.keys(params).forEach(k => params[k] != null && url.searchParams.set(k, params[k]));
+      return await (await fetch(url.toString(), { method: "GET" })).json();
     }
-
     async function login(event) {
       event.preventDefault();
-
       const password = document.getElementById("password").value;
       const button = document.getElementById("loginButton");
       const message = document.getElementById("message");
-
-      button.disabled = true;
-      button.textContent = "Проверка...";
-      message.textContent = "";
-
-      try {
-        const result = await callApi({
-          action: "login",
-          password: password
-        });
-
-        button.disabled = false;
-        button.textContent = "Открыть блокнот";
-
-        if (result && result.ok) {
-          viewerToken = result.token;
-
+      button.disabled = true; button.textContent = "Проверка..."; message.textContent = "";
+      const onSuccess = r => {
+        button.disabled = false; button.textContent = "Открыть блокнот";
+        if (r && r.ok) {
+          viewerToken = r.token;
           document.getElementById("loginSection").style.display = "none";
           document.getElementById("diary").style.display = "block";
-
           loadEntries();
           refreshTimer = setInterval(loadEntries, 30000);
-        } else {
-          message.textContent = "Неверный пароль.";
-        }
-      } catch (error) {
-        button.disabled = false;
-        button.textContent = "Открыть блокнот";
-        message.textContent = "Ошибка подключения. Попробуй ещё раз.";
-      }
+        } else message.textContent = "Неверный пароль.";
+      };
+      const onError = () => { button.disabled = false; button.textContent = "Открыть блокнот"; message.textContent = "Ошибка подключения. Попробуй ещё раз."; };
+      if (isAppsScript_()) google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError).authenticateViewer(password);
+      else { try { onSuccess(await callExternalApi_({ action: "login", password })); } catch { onError(); } }
     }
-
-    async function loadEntries() {
+    function renderEntries_(entries) {
       const container = document.getElementById("entries");
-
-      try {
-        const result = await callApi({
-          action: "entries",
-          token: viewerToken
-        });
-
-        if (!result || !result.ok) {
-          document.getElementById("status").textContent =
-            "Ошибка обновления. Возможно, нужно войти заново.";
-          return;
-        }
-
-        const entries = result.entries;
-        container.innerHTML = "";
-
-        if (!entries || entries.length === 0) {
-          const row = document.createElement("tr");
-          const cell = document.createElement("td");
-          cell.colSpan = 4;
-          cell.className = "empty";
-          cell.textContent = "Пока записей нет.";
-          row.appendChild(cell);
-          container.appendChild(row);
-          return;
-        }
-
-        const months = [
-          "Января", "Февраля", "Марта",
-          "Апреля", "Мая", "Июня",
-          "Июля", "Августа", "Сентября",
-          "Октября", "Ноября", "Декабря"
-        ];
-
-        // Новые записи сверху
-        entries.slice().reverse().forEach(function(entry) {
-          const row = document.createElement("tr");
-
-          const date = document.createElement("td");
-          date.className = "date-cell";
-          const dateParts = entry.date.split("-");
-          date.textContent = Number(dateParts[2]) + " " + months[Number(dateParts[1]) - 1];
-
-          const rating = document.createElement("td");
-          rating.className = "rating-cell";
-          const ratingContent = document.createElement("div");
-          ratingContent.className = "rating-content";
-          const symbol = document.createElement("span");
-          symbol.className = "rating-symbol";
-          symbol.textContent = entry.rating;
-          ratingContent.appendChild(symbol);
-          rating.appendChild(ratingContent);
-
-          const emojis = document.createElement("td");
-          emojis.className = "emojis-cell";
-          emojis.textContent = (entry.emojis || []).join(" ");
-
-          const description = document.createElement("td");
-          description.className = "description-cell";
-          description.textContent = entry.description || "—";
-
-          row.appendChild(date);
-          row.appendChild(rating);
-          row.appendChild(emojis);
-          row.appendChild(description);
-
-          container.appendChild(row);
-        });
-
-        document.getElementById("status").textContent =
-          "Последнее обновление: " + new Date().toLocaleTimeString("ru-RU");
-
-      } catch (error) {
-        document.getElementById("status").textContent =
-          "Ошибка обновления. Возможно, нужно войти заново.";
+      container.innerHTML = "";
+      if (!entries || !entries.length) {
+        container.innerHTML = '<tr><td colspan="4" class="empty">Пока записей нет.</td></tr>';
+        return;
       }
+      const months = ["Января","Февраля","Марта","Апреля","Мая","Июня","Июля","Августа","Сентября","Октября","Ноября","Декабря"];
+      entries.slice().reverse().forEach(entry => {
+        const p = entry.date.split("-");
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td class="date-cell">${Number(p[2])} ${months[Number(p[1])-1]}</td><td class="rating-cell"><span class="rating-symbol">${entry.rating}</span></td><td class="emojis-cell">${(entry.emojis||[]).join(" ")}</td><td class="description-cell">${entry.description || "—"}</td>`;
+        container.appendChild(tr);
+      });
+      document.getElementById("status").textContent = "Последнее обновление: " + new Date().toLocaleTimeString("ru-RU");
+    }
+    async function loadEntries() {
+      const onError = () => { document.getElementById("status").textContent = "Ошибка обновления. Возможно, нужно войти заново."; };
+      if (isAppsScript_()) google.script.run.withSuccessHandler(renderEntries_).withFailureHandler(onError).getEntries(viewerToken);
+      else { try { const r = await callExternalApi_({ action: "entries", token: viewerToken }); if (r && r.ok) renderEntries_(r.entries); else onError(); } catch { onError(); } }
     }
   </script>
-
 </body>
 </html>
